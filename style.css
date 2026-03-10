@@ -1,0 +1,187 @@
+/* --- VARIABEL WARNA (Palet Botani & Kafe) --- */
+:root {
+    --bg-color: #F9F6F0;       /* Krem hangat, nyaman di mata */
+    --card-bg: #FFFFFF;        /* Putih bersih untuk fokus */
+    --text-dark: #3E2723;      /* Cokelat pekat ala kopi espresso */
+    --text-light: #8D6E63;     /* Cokelat pudar untuk teks sekunder */
+    --primary-color: #558B2F;  /* Hijau daun segar (Aksen kuat) */
+    --primary-hover: #33691E;  /* Hijau lebih gelap saat di-hover */
+    --border-soft: #EFEBE4;    /* Garis pembatas yang sangat halus */
+    --shadow-soft: 0 12px 30px rgba(62, 39, 35, 0.08); /* Bayangan lembut */
+}
+
+/* --- RESET & TYPOGRAPHY --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- KARTU UTAMA (Alignment & Repetition) --- */
+.app-container {
+    width: 100%;
+    max-width: 450px; /* Ukuran pas untuk mobile dan desktop */
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.app-header .logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.app-header p {
+    color: var(--text-light);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-soft);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px); /* Efek hidup/melayang saat cursor di atas */
+}
+
+/* --- AREA UNGGAH (Contrast & Proximity) --- */
+.upload-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 40px 0;
+    border: 2px dashed #C5E1A5;
+    border-radius: 16px;
+    background-color: #F1F8E9;
+    transition: all 0.3s ease;
+}
+
+.upload-wrapper:hover {
+    background-color: #E8F5E9;
+    border-color: var(--primary-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(85, 139, 47, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 6px 20px rgba(85, 139, 47, 0.4);
+    transform: scale(1.02);
+}
+
+.upload-hint {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* --- AREA PRATINJAU & HASIL --- */
+.preview-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+#image-preview {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-light);
+    border: 2px solid var(--text-light);
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--text-light);
+    color: white;
+}
+
+.result-wrapper {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.result-wrapper h3 {
+    font-size: 14px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.result-highlight {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+#ai-confidence {
+    color: var(--primary-color);
+}
+
+.confidence-bar-bg {
+    width: 100%;
+    height: 8px;
+    background-color: var(--border-soft);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.confidence-bar-fill {
+    height: 100%;
+    width: 0%; /* Akan diubah via JS */
+    background-color: var(--primary-color);
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Utility class untuk menyembunyikan elemen secara dinamis */
+.hidden {
+    display: none !important;
+}

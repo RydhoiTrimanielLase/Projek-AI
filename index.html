@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lase.AI - Analisis Penyakit Tanaman</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">🌿 Lase.AI</div>
+            <p>Unggah foto daun untuk mendeteksi kesehatannya secara instan.</p>
+        </header>
+
+        <section class="card interaction-area">
+            
+            <div id="upload-wrapper" class="upload-wrapper">
+                <input type="file" id="image-upload" accept="image/*" hidden>
+                <button id="upload-btn" class="btn-primary">📸 Pilih Foto Daun</button>
+                <span class="upload-hint">Format didukung: JPG, PNG</span>
+            </div>
+
+            <div id="preview-wrapper" class="preview-wrapper hidden">
+                <img id="image-preview" src="" alt="Pratinjau Daun">
+                <button id="reset-btn" class="btn-secondary">Ganti Foto</button>
+            </div>
+
+            <div id="result-wrapper" class="result-wrapper hidden">
+                <h3>Hasil Analisis</h3>
+                <div class="result-highlight">
+                    <span id="ai-label">Menganalisis...</span>
+                    <span id="ai-confidence">0%</span>
+                </div>
+                <div class="confidence-bar-bg">
+                    <div id="confidence-bar-fill" class="confidence-bar-fill"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
